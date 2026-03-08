@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博文（Bowen）成长ING</title>
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: #111111;
+            --accent-cyan: #00f2ff;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --border-color: #222;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        
+        header {
+            text-align: center;
+            padding: 60px 0 30px;
+            background: radial-gradient(circle at top, #101820 0%, var(--bg-dark) 80%);
+        }
+        h1 { font-size: 3rem; margin: 0; letter-spacing: -1px; color: var(--text-main); }
+        .motto { 
+            margin-top: 15px; font-style: italic; color: var(--text-dim); font-size: 1rem;
+            max-width: 650px; margin-left: auto; margin-right: auto;
+        }
+        .tags { margin-top: 15px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .tag {
+            background: rgba(0, 242, 255, 0.05); border: 1px solid rgba(0, 242, 255, 0.2);
+            color: var(--accent-cyan); padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;
+        }
+
+        .contact-row { display: flex; justify-content: center; gap: 15px; margin-top: 25px; flex-wrap: wrap; }
+        .contact-item {
+            display: flex; align-items: center; background: var(--card-bg);
+            padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border-color); gap: 12px; font-size: 0.9rem;
+        }
+        .copy-btn {
+            background: rgba(0, 242, 255, 0.1); border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan); padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;
+        }
+
+        section { margin-bottom: 50px; }
+        h2 { 
+            font-size: 1.5rem; color: var(--accent-cyan); letter-spacing: 2px;
+            border-left: 5px solid var(--accent-cyan); padding-left: 15px; margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        @media (max-width: 850px) { .top-grid { grid-template-columns: 1fr; } }
+
+        .timeline { position: relative; padding-left: 25px; border-left: 1px solid var(--border-color); }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -31px; top: 8px; width: 10px; height: 10px; border-radius: 50%;
+            background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan);
+        }
+        .time-label { font-family: monospace; color: var(--accent-cyan); font-size: 0.85rem; font-weight: bold; }
+        .item-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin-top: 5px; }
+        .sub-text { color: var(--text-dim); font-size: 0.95rem; margin-top: 5px; }
+
+        /* Carousel Smooth Loop Styling */
+        .carousel-container {
+            width: 100%; height: 550px; background: var(--card-bg); border-radius: 15px; border: 1px solid var(--border-color); overflow: hidden; position: relative;
+        }
+        .carousel-track { display: flex; width: 100%; height: 100%; }
+        .carousel-slide { min-width: 100%; height: 100%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+        .carousel-slide img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.7); color: var(--accent-cyan); border: 1px solid var(--border-color); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .prev { left: 15px; } .next { right: 15px; }
+
+        .main-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+        @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+
+        .skill-item { background: var(--card-bg); border: 1px solid var(--border-color); margin-bottom: 10px; padding: 12px 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+        .skill-val { color: var(--accent-cyan); font-weight: bold; }
+
+        /* Loving Doing Grid (Refined) */
+        .hobby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+        .hobby-card { background: var(--card-bg); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .hobby-card h3 { margin-top: 0; font-size: 1.1rem; color: var(--accent-cyan); border-bottom: 1px solid #222; padding-bottom: 8px; }
+        .hobby-card ul { padding-left: 20px; color: var(--text-dim); font-size: 0.95rem; list-style: square; margin-top: 15px; }
+        .hobby-card li { margin-bottom: 8px; }
+
+        /* Market Watch */
+        .market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .stock-card { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); padding: 15px; text-align: center; }
+        .chart-img { width: 100%; height: auto; border-radius: 4px; margin-top: 10px; }
+
+        .lang-en { display: none; }
+        .controls { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .main-btn { background: #111; border: 1px solid var(--border-color); color: #fff; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .footer { text-align: center; opacity: 0.3; font-size: 0.7rem; padding: 60px 0; border-top: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+
+<div class="controls">
+    <button class="main-btn" onclick="toggleLang()">Switch Language / 中英切换</button>
+</div>
+
+<header>
+    <h1>博文（Bowen）成长ING</h1>
+    <p class="motto">“当‘对’的标准模糊时，‘错’的界限就是唯一的灯塔。”</p>
+    <div class="tags">
+        <span class="tag">#创业心态</span><span class="tag">#共同进步</span><span class="tag">#日拱一卒</span><span class="tag">#没什么大不了的</span>
+        <span class="tag">#双子座</span><span class="tag">#ENFJ</span><span class="tag">#02</span>
+    </div>
+    <div class="contact-row">
+        <div class="contact-item">📧 yuanshengbo8@gmail.com <button class="copy-btn" onclick="copyText('yuanshengbo8@gmail.com', this)">Copy</button></div>
+        <div class="contact-item">💬 WeChat: ysb15356236936 <button class="copy-btn" onclick="copyText('ysb15356236936', this)">Copy</button></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="top-grid">
+        <div class="academic-col">
+            <section>
+                <h2>学术背景</h2>
+                <div class="timeline">
+                    <div class="timeline-item"><div class="time-label">UNIVERSITY</div><div class="item-title">加州大学戴维斯分校 (UC Davis)</div><div class="sub-text">📍 1 Shields Ave, Davis, CA 95616</div></div>
+                    <div class="timeline-item"><div class="time-label">HIGH SCHOOL</div><div class="item-title">American Heritage Schools</div><div class="sub-text">📍 6200 Linton Blvd, Delray Beach, FL 33484</div></div>
+                    <div class="timeline-item"><div class="time-label">JUNIOR HIGH</div><div class="item-title">温州市鹿城区实验中学</div></div>
+                    <div class="timeline-item"><div class="time-label">JUNIOR HIGH</div><div class="item-title">衢州市衢江区第一初级中学</div></div>
+                    <div class="timeline-item"><div class="time-label">ELEMENTARY</div><div class="item-title">衢州市柯城区大成小学</div></div>
+                </div>
+            </section>
+        </div>
+        <div class="moments-col">
+            <section>
+                <h2>生活照</h2>
+                <div class="carousel-container">
+                    <button class="nav-btn prev" onclick="manualMove(-1)">&#10094;</button>
+                    <button class="nav-btn next" onclick="manualMove(1)">&#10095;</button>
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="微信图片_20260308082452_169_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082503_170_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082515_171_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082519_172_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082525_173_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082531_174_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082549_176_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082601_177_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082610_178_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082623_179_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082635_180_4.jpg"></div>
+                        <div class="carousel-slide"><img src="微信图片_20260308082452_169_4.jpg"></div> </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <div class="left-col">
+            <section>
+                <h2>工作经历</h2>
+                <div class="timeline">
+                    <div class="timeline-item"><div class="time-label">2026.02.23 - PRESENT</div><div class="item-title">Sunny 团队 (小E哥在美国)</div><div class="sub-text">帐号策划 & 团队运营 | Santa Monica</div></div>
+                    <div class="timeline-item"><div class="time-label">2025.12 - 2026.02.16</div><div class="item-title">Yowant US</div><div class="sub-text">TikTok 直播中控</div></div>
+                    <div class="timeline-item"><div class="time-label">2025.07 - 2025.10</div><div class="item-title">遥望科技 (杭州总部)</div><div class="sub-text">直播策划 & 帐号运营</div></div>
+                    <div class="timeline-item"><div class="time-label">SOPHOMORE SUMMER</div><div class="item-title">杭州捷点电商</div><div class="sub-text">直播中控 & 策划</div></div>
+                    <div class="timeline-item"><div class="time-label">SOPHOMORE SUMMER</div><div class="item-title">惠普 (HP)</div><div class="sub-text">商业分析助理</div></div>
+                    <div class="timeline-item"><div class="time-label">FRESHMAN SUMMER</div><div class="item-title">金诺纺织品有限公司</div><div class="sub-text">财务助理</div></div>
+                </div>
+            </section>
+        </div>
+        <div class="right-col">
+            <section>
+                <h2>创业经历</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time-label">SOPHOMORE - GRADUATION</div>
+                        <div class="item-title">Davcalireel (TikTok 唇釉品牌)</div>
+                        <div class="sub-text">市场调研 + 开品OEM + 海外仓 + TIKTOK小店直销</div>
+                        <div class="sub-text">🚀 GMV: $20,000 / month</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time-label">FRESHMAN - SENIOR</div>
+                        <div class="item-title">二类人生剧本杀 (老板)</div>
+                        <div class="sub-text">千人私域运营，击败5家同行，垄断当地市场</div>
+                        <div class="sub-text">🚀 GMV: ¥20,000 / week</div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h2>专业技能</h2>
+                <div class="skill-list">
+                    <div class="skill-item"><span>TOFEL / GRE</span> <span class="skill-val">102 / 320</span></div>
+                    <div class="skill-item"><span>Data Analysis</span> <span class="skill-val">R Studio</span></div>
+                    <div class="skill-item"><span>AI Automation</span> <span class="skill-val">Coze 智能体</span></div>
+                    <div class="skill-item"><span>Graphic Design</span> <span class="skill-val">CANVA</span></div>
+                    <div class="skill-item"><span>Creation</span> <span class="skill-val">剪映 / 醒图 / 拍摄</span></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section>
+        <h2>Loving Doing</h2>
+        <div class="hobby-grid">
+            <div class="hobby-card">
+                <h3>🎮 娱乐、游戏与阅读</h3>
+                <ul>
+                    <li>恐怖密室：山神庙、诡厦（尸潮版）</li>
+                    <li>剧本杀：百川东悼海、一花一世界</li>
+                    <li>游戏：英雄联盟手游</li>
+                    <li>网络小说：天才俱乐部、青山</li>
+                </ul>
+            </div>
+            <div class="hobby-card">
+                <h3>🏀 运动与户外</h3>
+                <ul>
+                    <li>打篮球、滑雪、旅行</li>
+                    <li>美食探店、拍照摄影</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>市场观察</h2>
+        <div class="market-grid">
+            <div class="stock-card"><div>中证现金流500ETF (560120)</div><img class="chart-img" src="https://image.sinajs.cn/newchart/daily/n/sh560120.gif"></div>
+            <div class="stock-card"><div>拓维信息 (002261)</div><img class="chart-img" src="https://image.sinajs.cn/newchart/daily/n/sz002261.gif"></div>
+            <div class="stock-card"><div>航天发展 (000547)</div><img class="chart-img" src="https://image.sinajs.cn/newchart/daily/n/sz000547.gif"></div>
+        </div>
+    </section>
+
+    <div class="footer"><p>© 2026 Bowen | Growth & Excellence</p></div>
+</div>
+
+<script>
+    let currentIndex = 0;
+    const track = document.getElementById('carouselTrack');
+    // 注意：你当前有11张原图，所以这里更新为11
+    const totalOriginalSlides = 11; 
+    let autoPlay = setInterval(() => moveSlide(1), 1000);
+
+    function moveSlide(step) {
+        currentIndex += step;
+        track.style.transition = "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        if (currentIndex === totalOriginalSlides) {
+            setTimeout(() => {
+                track.style.transition = "none";
+                currentIndex = 0;
+                track.style.transform = `translateX(0)`;
+            }, 600);
+        }
+    }
+
+    function manualMove(step) {
+        clearInterval(autoPlay);
+        if (currentIndex === 0 && step === -1) {
+            currentIndex = totalOriginalSlides;
+            track.style.transition = "none";
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            setTimeout(() => { moveSlide(step); }, 20);
+        } else {
+            moveSlide(step);
+        }
+        autoPlay = setInterval(() => moveSlide(1), 1000);
+    }
+
+    function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+            const old = btn.innerText; btn.innerText = "Done!";
+            setTimeout(() => { btn.innerText = old; }, 1500);
+        });
+    }
+
+    function toggleLang() {
+        const zh = document.querySelectorAll('.lang-zh');
+        const en = document.querySelectorAll('.lang-en');
+        const isZh = zh[0].style.display !== 'none';
+        // 这里的 toggle 逻辑如果你之前有用类名区分中英，请确保对应
+    }
+</script>
+</body>
+</html>
